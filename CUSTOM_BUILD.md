@@ -93,3 +93,70 @@ When custom code changes again:
 
 - This is a local custom distribution workflow (not a published npm tag).
 - Commit hashes above are the source of truth for what changed.
+
+## Using `getService()` In Your App
+
+This custom build exposes a typed ref API on `FaceLivenessDetector`:
+
+- `FaceLivenessDetectorRef`
+- `getService(): LivenessInterpreter`
+
+### Trigger Retry / Cancel Programmatically
+
+The built-in buttons dispatch these machine events:
+
+- Retry button dispatches `RETRY_CAMERA_CHECK`
+- Cancel button dispatches `CANCEL`
+
+You can trigger the same events from your app:
+
+```tsx
+import React from 'react';
+import {
+  FaceLivenessDetector,
+  type FaceLivenessDetectorRef,
+} from '@aws-amplify/ui-react-liveness';
+
+export function MyLiveness() {
+  const fldRef = React.useRef<FaceLivenessDetectorRef>(null);
+
+  const triggerRetry = () => {
+    fldRef.current?.getService().send({ type: 'RETRY_CAMERA_CHECK' });
+  };
+
+  const triggerCancel = () => {
+    fldRef.current?.getService().send({ type: 'CANCEL' });
+  };
+
+  return (
+    <>
+      <FaceLivenessDetector ref={fldRef} /* your existing props */ />
+      <button onClick={triggerRetry}>Retry (programmatic)</button>
+      <button onClick={triggerCancel}>Cancel (programmatic)</button>
+    </>
+  );
+}
+```
+
+### Observe State Transitions
+
+You can subscribe to state updates:
+
+```tsx
+React.useEffect(() => {
+  const service = fldRef.current?.getService();
+  if (!service) return;
+
+  const sub = service.subscribe((state) => {
+    // e.g. state.value, state.context.errorState
+    console.log(state.value, state.context.errorState);
+  });
+
+  return () => sub.unsubscribe();
+}, []);
+```
+
+### Important Notes
+
+- `RETRY_CAMERA_CHECK` is meaningful in permission-denied/camera-check failure flows.
+- `CANCEL` is broadly usable across the liveness flow.
