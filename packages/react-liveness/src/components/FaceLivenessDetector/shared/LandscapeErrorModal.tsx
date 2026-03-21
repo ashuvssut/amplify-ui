@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { Flex, Button, Text } from '@aws-amplify/ui-react';
+import type { ErrorState } from '../service';
 import { getLandscapeMediaQuery } from '../utils/device';
 import { LivenessClassNames } from '../types/classNames';
 interface LandscapeErrorModalProps {
@@ -9,13 +10,20 @@ interface LandscapeErrorModalProps {
   portraitMessage: string;
   landscapeMessage: string;
   tryAgainText: string;
+  errorCode?: ErrorState;
 }
 
 export const LandscapeErrorModal: React.FC<LandscapeErrorModalProps> = (
   props
 ) => {
-  const { onRetry, header, portraitMessage, landscapeMessage, tryAgainText } =
-    props;
+  const {
+    onRetry,
+    header,
+    portraitMessage,
+    landscapeMessage,
+    tryAgainText,
+    errorCode,
+  } = props;
   const [isLandscape, setIsLandscape] = React.useState<boolean | undefined>(
     true
   );
@@ -51,7 +59,13 @@ export const LandscapeErrorModal: React.FC<LandscapeErrorModalProps> = (
       <Text>{isLandscape ? landscapeMessage : portraitMessage}</Text>
       {!isLandscape ? (
         <Flex className={LivenessClassNames.LandscapeErrorModalButton}>
-          <Button variation="primary" type="button" onClick={onRetry}>
+          <Button
+            variation="primary"
+            type="button"
+            onClick={onRetry}
+            id="liveness-try-again-landscape"
+            data-error-code={errorCode}
+          >
             {tryAgainText}
           </Button>
         </Flex>

@@ -375,6 +375,7 @@ export const LivenessCameraModule = (
               onRetry={() => {
                 send({ type: 'CANCEL' });
               }}
+              errorCode={errorState}
               displayText={errorDisplayText}
             >
               {renderErrorModal({

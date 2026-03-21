@@ -8,7 +8,7 @@ This file documents custom changes made on top of `@aws-amplify/ui-react-livenes
 
 ## Custom Changes Included
 
-1. Added `id` and `data-error-code` to camera permission Retry button.
+1. Added `id` and `data-error-code` to camera permission Retry & Try again button.
    - `data-error-code` reflects current liveness error (example: `CAMERA_FRAMERATE_ERROR`).
 2. Similarly, also added `id` and `data-error-code` to Cancel button (`aria-label="Cancel Liveness check"`).
 3. Exposed `getService()` via ref on `FaceLivenessDetector`/`FaceLivenessDetectorCore` using `forwardRef` + `useImperativeHandle`.

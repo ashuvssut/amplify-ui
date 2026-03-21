@@ -126,6 +126,7 @@ export const LivenessCheck: React.FC<LivenessCheckProps> = ({
             portraitMessage={portraitMessageText}
             landscapeMessage={landscapeMessageText}
             tryAgainText={tryAgainText}
+            errorCode={errorState}
             onRetry={() => {
               send({
                 type: 'CANCEL',

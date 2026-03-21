@@ -20,6 +20,7 @@ export interface FaceLivenessErrorModalProps {
   children: React.ReactNode;
   displayText?: Partial<ErrorDisplayText>;
   onRetry: () => void;
+  errorCode?: ErrorState;
 }
 
 const renderToastErrorModal = (props: {
@@ -119,7 +120,12 @@ export const renderErrorModal = ({
 export const FaceLivenessErrorModal: React.FC<FaceLivenessErrorModalProps> = (
   props
 ) => {
-  const { children, onRetry, displayText: overrideErrorDisplayText } = props;
+  const {
+    children,
+    onRetry,
+    displayText: overrideErrorDisplayText,
+    errorCode,
+  } = props;
 
   const displayText: ErrorDisplayText = {
     ...defaultErrorDisplayText,
@@ -137,7 +143,13 @@ export const FaceLivenessErrorModal: React.FC<FaceLivenessErrorModalProps> = (
       >
         {children}
         <Flex justifyContent="center">
-          <Button variation="primary" type="button" onClick={onRetry}>
+          <Button
+            variation="primary"
+            type="button"
+            onClick={onRetry}
+            id="liveness-try-again"
+            data-error-code={errorCode}
+          >
             {tryAgainText}
           </Button>
         </Flex>
