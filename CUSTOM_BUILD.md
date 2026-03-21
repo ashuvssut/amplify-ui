@@ -108,6 +108,19 @@ The built-in buttons dispatch these machine events:
 - Retry button dispatches `RETRY_CAMERA_CHECK`
 - Cancel button dispatches `CANCEL`
 
+Get current liveness error code at any time:
+
+```tsx
+const getLivenessErrorCode = () => {
+  const service = fldRef.current?.getService();
+  if (!service) return;
+
+  const errorCode = service.getSnapshot().context.errorState;
+
+  return errorCode;
+};
+```
+
 You can trigger the same events from your app:
 
 ```tsx
@@ -120,7 +133,18 @@ import {
 export function MyLiveness() {
   const fldRef = React.useRef<FaceLivenessDetectorRef>(null);
 
+  const getLivenessErrorCode = () => {
+    const service = fldRef.current?.getService();
+    if (!service) return;
+
+    const errorCode = service.getSnapshot().context.errorState;
+
+    return errorCode;
+  };
+
   const triggerRetry = () => {
+    const errorCode = getLivenessErrorCode();
+    console.log('Current error code:', errorCode);
     fldRef.current?.getService().send({ type: 'RETRY_CAMERA_CHECK' });
   };
 
