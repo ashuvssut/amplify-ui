@@ -1,6 +1,9 @@
 export type { FaceLivenessDetectorProps } from './FaceLivenessDetector';
 export { default as FaceLivenessDetector } from './FaceLivenessDetector';
-export type { FaceLivenessDetectorCoreProps } from './FaceLivenessDetectorCore';
+export type {
+  FaceLivenessDetectorCoreProps,
+  FaceLivenessDetectorRef,
+} from './FaceLivenessDetectorCore';
 export { default as FaceLivenessDetectorCore } from './FaceLivenessDetectorCore';
 export type {
   AwsCredentialProvider,

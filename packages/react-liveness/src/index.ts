@@ -1,6 +1,7 @@
 export type {
   FaceLivenessDetectorProps,
   FaceLivenessDetectorCoreProps,
+  FaceLivenessDetectorRef,
   AwsCredentialProvider,
   AwsCredentials,
   AwsTemporaryCredentials,

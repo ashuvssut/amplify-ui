@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useInterpret } from '@xstate/react';
 import type { FaceLivenessDetectorCoreProps as FaceLivenessDetectorPropsFromUi } from './service';
 import { livenessMachine } from './service';
+import type { LivenessInterpreter } from './service';
 import { View, Flex } from '@aws-amplify/ui-react';
 
 import { FaceLivenessDetectorProvider } from './providers';
@@ -18,9 +19,14 @@ export interface FaceLivenessDetectorCoreProps
   displayText?: LivenessDisplayText;
 }
 
-export default function FaceLivenessDetectorCore(
-  props: FaceLivenessDetectorCoreProps
-): React.JSX.Element {
+export interface FaceLivenessDetectorRef {
+  getService: () => LivenessInterpreter;
+}
+
+const FaceLivenessDetectorCore = React.forwardRef<
+  FaceLivenessDetectorRef,
+  FaceLivenessDetectorCoreProps
+>((props, ref): React.JSX.Element => {
   const { components, config, displayText } = props;
   const currElementRef = React.useRef<HTMLDivElement>(null);
   const {
@@ -41,6 +47,14 @@ export default function FaceLivenessDetectorCore(
     },
   });
 
+  React.useImperativeHandle(
+    ref,
+    () => ({
+      getService: () => service,
+    }),
+    [service]
+  );
+
   return (
     <View className={DETECTOR_CLASS_NAME} testId={DETECTOR_CLASS_NAME}>
       <FaceLivenessDetectorProvider componentProps={props} service={service}>
@@ -57,4 +71,8 @@ export default function FaceLivenessDetectorCore(
       </FaceLivenessDetectorProvider>
     </View>
   );
-}
+});
+
+FaceLivenessDetectorCore.displayName = 'FaceLivenessDetectorCore';
+
+export default FaceLivenessDetectorCore;

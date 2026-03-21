@@ -1,8 +1,9 @@
 import * as React from 'react';
 import { render, screen } from '@testing-library/react';
-import { useActor } from '@xstate/react';
+import { useActor, useInterpret } from '@xstate/react';
 
 import { FaceLivenessDetector, FaceLivenessDetectorProps } from '..';
+import type { FaceLivenessDetectorRef } from '..';
 import { getMockedFunction, mockMatchMedia } from '../__mocks__/utils';
 import { useMediaStreamInVideo, useLivenessActor } from '../hooks';
 
@@ -12,6 +13,7 @@ jest.mock('../utils/helpers');
 jest.mock('../hooks');
 
 const mockUseActor = getMockedFunction(useActor);
+const mockUseInterpret = getMockedFunction(useInterpret);
 const mockUseLivenessActor = getMockedFunction(useLivenessActor);
 const mockUseMediaStreamInVideo = getMockedFunction(useMediaStreamInVideo);
 const mockMatches = jest.fn().mockImplementation(() => {
@@ -23,8 +25,10 @@ describe('FaceLivenessDetector', () => {
     matches: mockMatches,
   };
   const mockActorSend = jest.fn();
+  const mockService = {} as any;
 
   mockUseActor.mockReturnValue([mockActorState, mockActorSend]);
+  mockUseInterpret.mockReturnValue(mockService);
   mockUseLivenessActor.mockReturnValue([mockActorState, mockActorSend]);
   mockUseMediaStreamInVideo.mockReturnValue({
     videoRef: { current: document.createElement('video') },
@@ -97,5 +101,15 @@ describe('FaceLivenessDetector', () => {
       <FaceLivenessDetector {...defaultProps} disableStartScreen={true} />
     );
     expect(screen.queryByTestId(livenessCheckTestId)).toBeInTheDocument();
+  });
+
+  it('should expose getService through ref', () => {
+    const ref = React.createRef<FaceLivenessDetectorRef>();
+
+    render(<FaceLivenessDetector ref={ref} {...defaultProps} />);
+
+    expect(ref.current).toBeDefined();
+    expect(typeof ref.current?.getService).toBe('function');
+    expect(ref.current?.getService()).toBe(mockService);
   });
 });
