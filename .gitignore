@@ -43,3 +43,6 @@ coverage/
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Local custom liveness bundles
+packages/react-liveness/aws-amplify-ui-react-liveness-custom-v*.tgz
