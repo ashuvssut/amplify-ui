@@ -157,6 +157,8 @@ export const LivenessCheck: React.FC<LivenessCheckProps> = ({
             variation="primary"
             type="button"
             onClick={recheckCameraPermissions}
+            data-error-code={errorState}
+            id="liveness-retry-camera-permissions"
           >
             {retryCameraPermissionsText}
           </Button>
