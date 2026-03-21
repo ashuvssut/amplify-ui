@@ -1,3 +1,10 @@
+## Custom Liveness Build
+
+This repo currently includes a custom `@aws-amplify/ui-react-liveness` build workflow and change log.
+See [CUSTOM_BUILD.md](./CUSTOM_BUILD.md) for the list of custom commits and `.tgz` build/install steps.
+
+---
+
 <img src="./docs/public/amplify-logo.svg" alt="AWS Amplify Logo" style="width:2vw"> AWS Amplify
 
 ---
@@ -28,11 +35,11 @@ Amplify UI is an open-source UI library with cloud-connected components that are
 
 ## Documentation
 
-- https://ui.docs.amplify.aws/
+- <https://ui.docs.amplify.aws/>
 
 ## Getting started
 
-- https://ui.docs.amplify.aws/getting-started/installation
+- <https://ui.docs.amplify.aws/getting-started/installation>
 
 ## Component Matrix
 
@@ -117,7 +124,7 @@ You can also use the above link to report a bug or a feature request for previou
 
 As we continue to work on the new Amplify UI we will move UI-related issues in the amplify-js repository over here to work on them. We will continue to maintain major bug and security fixes for all existing UI packages and versions. New development for UI components will happen in this repository and eventually be published under the `@react` npm tag.
 
-## We love contributors!!
+## We love contributors
 
 See our contributing guide [CONTRIBUTING.md](/CONTRIBUTING.md) to help us scale Amplify UI!
 
