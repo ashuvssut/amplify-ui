@@ -10,6 +10,7 @@ export type {
   AwsTemporaryCredentials,
   AwsCredentials,
   ErrorState,
+  LivenessContext,
 } from './service';
 export {
   FACE_MOVEMENT_CHALLENGE,

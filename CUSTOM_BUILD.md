@@ -12,7 +12,7 @@ This file documents custom changes made on top of `@aws-amplify/ui-react-livenes
    - `data-error-code` reflects current liveness error (example: `CAMERA_FRAMERATE_ERROR`).
 2. Similarly, also added `id` and `data-error-code` to Cancel button (`aria-label="Cancel Liveness check"`).
 3. Exposed `getService()` via ref on `FaceLivenessDetector`/`FaceLivenessDetectorCore` using `forwardRef` + `useImperativeHandle`.
-   - Exported `FaceLivenessDetectorRef` type for app-side typed refs.
+   - Exported `FaceLivenessDetectorRef` & `LivenessContext` types.
 4. Added stable class names on key Flex wrappers/elements. Helps reliably style liveness UI from host app SCSS.
 
 ## Build The Package
