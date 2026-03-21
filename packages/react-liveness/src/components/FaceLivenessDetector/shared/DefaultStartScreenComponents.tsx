@@ -59,15 +59,18 @@ export const DefaultRecordingIcon = ({
 
 interface CancelButtonProps {
   cancelLivenessCheckText: string;
+  dataErrorCode?: string;
 }
 
 export const DefaultCancelButton = ({
   cancelLivenessCheckText,
+  dataErrorCode,
 }: CancelButtonProps): React.JSX.Element => {
   return (
     <View className={LivenessClassNames.CancelContainer}>
       <CancelButtonComponent
         ariaLabel={cancelLivenessCheckText}
+        dataErrorCode={dataErrorCode}
       ></CancelButtonComponent>
     </View>
   );

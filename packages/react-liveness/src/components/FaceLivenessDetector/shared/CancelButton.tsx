@@ -8,9 +8,13 @@ import { LivenessClassNames } from '../types/classNames';
 
 export interface CancelButtonProps {
   ariaLabel: string;
+  dataErrorCode?: string;
 }
 
-export const CancelButton: React.FC<CancelButtonProps> = ({ ariaLabel }) => {
+export const CancelButton: React.FC<CancelButtonProps> = ({
+  ariaLabel,
+  dataErrorCode,
+}) => {
   const [state, send] = useLivenessActor();
   const isFinalState = state.done;
 
@@ -30,6 +34,8 @@ export const CancelButton: React.FC<CancelButtonProps> = ({ ariaLabel }) => {
       size="large"
       className={LivenessClassNames.CancelButton}
       aria-label={ariaLabel}
+      data-error-code={dataErrorCode}
+      id="cancel-liveness-check-btn"
     >
       <IconClose aria-hidden="true" data-testid="close-icon" />
     </Button>

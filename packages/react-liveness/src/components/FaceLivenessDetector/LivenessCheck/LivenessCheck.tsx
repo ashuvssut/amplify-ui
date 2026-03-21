@@ -163,7 +163,10 @@ export const LivenessCheck: React.FC<LivenessCheckProps> = ({
             {retryCameraPermissionsText}
           </Button>
           <View position="absolute" top="medium" right="medium">
-            <CancelButton ariaLabel={cancelLivenessCheckText}></CancelButton>
+            <CancelButton
+              ariaLabel={cancelLivenessCheckText}
+              dataErrorCode={errorState}
+            ></CancelButton>
           </View>
         </Flex>
       );

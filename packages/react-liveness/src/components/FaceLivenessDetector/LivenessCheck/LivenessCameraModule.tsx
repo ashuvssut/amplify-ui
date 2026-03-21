@@ -357,6 +357,7 @@ export const LivenessCameraModule = (
           {!isStartView && !isWaitingForCamera && !isCheckSucceeded && (
             <DefaultCancelButton
               cancelLivenessCheckText={cancelLivenessCheckText}
+              dataErrorCode={errorState}
             />
           )}
 
