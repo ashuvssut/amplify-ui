@@ -451,11 +451,15 @@ export const LivenessCameraModule = (
       </Flex>
 
       {isStartView && (
-        <Flex justifyContent="center">
+        <Flex
+          justifyContent="center"
+          className={LivenessClassNames.StartScreenBeginButtonContainer}
+        >
           <Button
             variation="primary"
             type="button"
             onClick={beginLivenessCheck}
+            className={LivenessClassNames.StartScreenBeginButton}
           >
             {instructionDisplayText.startScreenBeginCheckText}
           </Button>

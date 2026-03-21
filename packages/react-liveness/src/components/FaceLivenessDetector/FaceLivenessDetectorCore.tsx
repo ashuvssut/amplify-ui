@@ -10,6 +10,7 @@ import { LivenessCheck } from './LivenessCheck';
 import type { FaceLivenessDetectorComponents } from './shared/DefaultStartScreenComponents';
 import type { LivenessDisplayText } from './displayText';
 import { getDisplayText } from './utils/getDisplayText';
+import { LivenessClassNames } from './types/classNames';
 
 const DETECTOR_CLASS_NAME = 'liveness-detector';
 
@@ -58,7 +59,11 @@ const FaceLivenessDetectorCore = React.forwardRef<
   return (
     <View className={DETECTOR_CLASS_NAME} testId={DETECTOR_CLASS_NAME}>
       <FaceLivenessDetectorProvider componentProps={props} service={service}>
-        <Flex direction="column" ref={currElementRef}>
+        <Flex
+          direction="column"
+          ref={currElementRef}
+          className={LivenessClassNames.CheckContainer}
+        >
           <LivenessCheck
             instructionDisplayText={instructionDisplayText}
             hintDisplayText={hintDisplayText}

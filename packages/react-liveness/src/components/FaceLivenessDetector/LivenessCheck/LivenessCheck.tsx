@@ -22,6 +22,7 @@ import { defaultErrorDisplayText } from '../displayText';
 import { LandscapeErrorModal } from '../shared/LandscapeErrorModal';
 import { selectErrorState } from '../shared';
 import type { FaceLivenessDetectorComponents } from '../shared/DefaultStartScreenComponents';
+import { LivenessClassNames } from '../types/classNames';
 
 const CHECK_CLASS_NAME = 'liveness-detector-check';
 
@@ -118,6 +119,7 @@ export const LivenessCheck: React.FC<LivenessCheckProps> = ({
           justifyContent="center"
           position="absolute"
           width="100%"
+          className={LivenessClassNames.CheckLandscapeError}
         >
           <LandscapeErrorModal
             header={landscapeHeaderText}
@@ -142,6 +144,7 @@ export const LivenessCheck: React.FC<LivenessCheckProps> = ({
           justifyContent="center"
           width="100%"
           height={480}
+          className={LivenessClassNames.CheckPermissionError}
         >
           <Text fontSize="large" fontWeight="bold">
             {errorState === LivenessErrorState.CAMERA_FRAMERATE_ERROR
@@ -191,7 +194,7 @@ export const LivenessCheck: React.FC<LivenessCheckProps> = ({
       direction="column"
       position="relative"
       testId={CHECK_CLASS_NAME}
-      className={CHECK_CLASS_NAME}
+      className={`${CHECK_CLASS_NAME} ${LivenessClassNames.Check}`}
       gap="xl"
     >
       {renderCheck()}

@@ -1,5 +1,9 @@
 export enum LivenessClassNames {
   CameraModule = 'amplify-liveness-camera-module',
+  Check = 'amplify-liveness-check',
+  CheckContainer = 'amplify-liveness-check-container',
+  CheckLandscapeError = 'amplify-liveness-check-landscape-error',
+  CheckPermissionError = 'amplify-liveness-check-permission-error',
   CancelContainer = 'amplify-liveness-cancel-container',
   CancelButton = 'amplify-liveness-cancel-button',
   CenteredLoader = 'amplify-liveness-centered-loader',
@@ -40,6 +44,8 @@ export enum LivenessClassNames {
   StartScreenWarning = 'amplify-liveness-start-screen-warning',
   StartScreenInstructions = 'amplify-liveness-start-screen-instructions',
   StartScreenInstructionsHeading = 'amplify-liveness-start-screen-instructions__heading',
+  StartScreenBeginButton = 'amplify-liveness-start-screen-begin-button',
+  StartScreenBeginButtonContainer = 'amplify-liveness-start-screen-begin-button__container',
   Toast = 'amplify-liveness-toast',
   ToastContainer = 'amplify-liveness-toast__container',
   ToastMessage = 'amplify-liveness-toast__message',
