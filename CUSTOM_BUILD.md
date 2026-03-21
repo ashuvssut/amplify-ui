@@ -17,6 +17,43 @@ This file documents custom changes made on top of `@aws-amplify/ui-react-livenes
 
 ## Build The Package
 
+### One-command custom build + copy to Glambu patches folder
+
+From monorepo root:
+
+```bash
+yarn build:react-liveness:custom
+```
+
+Optional configuration via `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Set destination folder:
+
+```bash
+CUSTOM_LIVENESS_PATCHES_DIR=/Users/ashu/dev/Glambu/.yarn/patches
+```
+
+What it does:
+
+1. Builds `@aws-amplify/ui-react-liveness`
+2. Packs versioned tarball `aws-amplify-ui-react-liveness-custom-v<version>.tgz`
+3. Copies tarball to:
+   `/Users/ashu/dev/Glambu/.yarn/patches/`
+
+If destination folder does not exist, the script will ask in terminal UI whether it should create it.
+
+Destination resolution order:
+
+1. `CUSTOM_LIVENESS_PATCHES_DIR` from shell environment
+2. `CUSTOM_LIVENESS_PATCHES_DIR` from `.env`
+3. Default: `/Users/ashu/dev/Glambu/.yarn/patches`
+
+### Manual build + pack
+
 From this monorepo root:
 
 ```bash

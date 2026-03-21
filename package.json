@@ -48,7 +48,8 @@
     "version:hotfix": "yarn changeset && yarn bumpVersions && yarn angular build",
     "publish:hotfix": "yarn changeset publish --tag hotfix",
     "generateVersions": "node scripts/generateVersion",
-    "bumpVersions": "yarn changeset version && yarn generateVersions"
+    "bumpVersions": "yarn changeset version && yarn generateVersions",
+    "build:react-liveness:custom": "node scripts/buildCustomLivenessBundle.js"
   },
   "workspaces": {
     "packages": [
